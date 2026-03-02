@@ -13,6 +13,21 @@ import base64
 from pathlib import Path
 from datetime import datetime
 
+
+import sys
+import os
+from pathlib import Path
+
+def resource_path(relative_path):
+    """Получить путь к ресурсу, работает и для exe, и для скрипта"""
+    try:
+        # Если запущено как exe
+        base_path = sys._MEIPASS
+    except AttributeError:
+        # Если запущено как скрипт
+        base_path = Path(__file__).parent
+    return Path(base_path) / relative_path
+
 class ProxyProfile:
     """Класс для хранения профиля прокси"""
     def __init__(self, name="", proxy_type="shadowsocks", server="", port="", 
@@ -151,7 +166,8 @@ class SimpleProxyManager:
         else:
             self.base_path = Path(__file__).parent
             
-        self.ss_local_path = self.base_path / "sslocal.exe"
+        #self.ss_local_path = self.base_path / "sslocal.exe"
+        self.ss_local_path = resource_path("sslocal.exe")
         self.config_file = self.base_path / "profiles.json"
         
         # Данные
